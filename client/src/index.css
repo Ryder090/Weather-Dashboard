@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: 'Outfit', sans-serif;
+  
+  --color-glass: rgba(255, 255, 255, 0.2);
+  --color-glass-border: rgba(255, 255, 255, 0.3);
+  --color-glass-text: #ffffff;
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/20 backdrop-blur-xl rounded-2xl shadow-xl shadow-black/10 border border-white/30;
+  }
+  
+  .glass-input {
+    @apply bg-white/10 backdrop-blur-md rounded-xl border border-white/20 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-white/30;
+  }
+}
+
+body {
+  @apply font-sans antialiased min-h-screen;
+  background: linear-gradient(to bottom right, #4facfe 0%, #00f2fe 100%);
+  transition: background 1s ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}

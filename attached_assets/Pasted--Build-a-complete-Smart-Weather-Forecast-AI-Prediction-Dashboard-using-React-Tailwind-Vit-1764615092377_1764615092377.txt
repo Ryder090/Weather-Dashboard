@@ -1,0 +1,239 @@
+🌦️ Build a complete Smart Weather + Forecast + AI Prediction Dashboard using React + Tailwind + Vite + Gemini API
+
+Create a complete, fully functional, beautifully designed Weather Dashboard that includes:
+
+🧱 TECH STACK (MANDATORY)
+Frontend
+
+React (Vite)
+
+Tailwind CSS
+
+Axios
+
+Framer Motion
+
+Gemini AI API (Google Generative AI)
+
+Backend
+
+❌ No backend
+❌ No ML model
+✔ AI predictions must be computed inside React using Gemini API
+
+🔑 ENVIRONMENT VARIABLES (MANDATORY)
+
+Create a .env file and use:
+
+VITE_OPENWEATHER_API_KEY=2c6f5d47c8eaa46202ed9cbc32a0e875
+VITE_GEMINI_API_KEY=AIzaSyC3mhfRCfcMjPdbCOUrinPFu9kT1Q-LjRM
+
+Use Gemini like this:
+
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
+const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY);
+
+🌍 APIs TO USE
+1. OpenWeather Current Weather API
+https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric
+
+2. 5-Day / 3-Hour Forecast API
+https://api.openweathermap.org/data/2.5/forecast?q={city}&appid={API_KEY}&units=metric
+
+3. Auto Location API
+
+Use:
+
+navigator.geolocation.getCurrentPosition()
+
+4. Quotes API
+https://zenquotes.io/api/random
+
+🤖 AI PREDICTION (Gemini MUST handle ML-like predictions)
+
+Gemini should analyze:
+
+Current temperature
+
+Humidity
+
+Pressure
+
+Wind
+
+Cloudiness
+
+3hr and 6hr forecast data
+
+Trend between readings
+
+Gemini must output:
+
+{
+  "tomorrow_temp": 28.4,
+  "condition": "Partly Cloudy",
+  "rain_probability": "Low",
+  "trend": "Slight temperature drop"
+}
+
+Gemini prompt format to use inside React:
+Based on the provided weather and forecast data, generate ML-like predictions:
+- Tomorrow’s temperature
+- Expected weather condition
+- Rain probability
+- Trend of temperature (rising/falling/stable)
+
+Return ONLY JSON in this exact format:
+{
+  "tomorrow_temp": number,
+  "condition": "",
+  "rain_probability": "",
+  "trend": ""
+}
+
+Weather data:
+TEMP: x
+HUMIDITY: x
+PRESSURE: x
+WIND: x
+FORECAST_NEXT3H: x
+FORECAST_NEXT6H: x
+
+🎨 GLASSMORPHISM UI GUIDELINES
+
+Each card must be:
+
+bg-white/20
+
+backdrop-blur-xl
+
+rounded-2xl
+
+shadow-xl shadow-black/30
+
+Soft animations via Framer Motion
+
+📐 LAYOUT
+
+Vertically centered structure:
+
+[ QuoteCard ]
+[ SearchBar ]
+[ WeatherCard ]
+[ ForecastCard ]
+[ AIPredictionCard ]
+
+
+Must be responsive (mobile-friendly).
+
+🧩 COMPONENTS TO CREATE
+✔ SearchBar.jsx
+
+Input field
+
+Search button
+
+Glass style
+
+✔ WeatherCard.jsx
+
+Shows:
+
+City
+
+Country
+
+Temp
+
+Feels Like
+
+Humidity
+
+Pressure
+
+Min/Max
+
+Clouds
+
+Visibility
+
+Wind
+
+Weather icon
+
+Description
+
+✔ QuoteCard.jsx
+
+Automatically loaded quote
+
+No button
+
+Fade-in animation
+
+✔ ForecastCard.jsx
+
+From 5-day forecast:
+
+Tomorrow temp
+
+Condition
+
+Rain probability
+
+✔ AIPredictionCard.jsx
+
+Displays Gemini prediction JSON:
+
+Temperature
+
+Condition
+
+Rain chance
+
+Trend
+
+✔ App.jsx
+
+Handles:
+
+Auto location
+
+Search weather
+
+Get forecast
+
+Call Gemini AI
+
+Dynamic background
+
+Pass props to components
+
+🌈 DYNAMIC BACKGROUND THEMES
+
+Match weather:
+
+Weather	Background
+Clear	yellow → orange
+Clouds	gray → blue
+Rain	dark blue
+Snow	light blue
+Mist	soft gray
+
+Use Tailwind custom utilities.
+
+📦 FINAL REQUIREMENTS
+
+The final output MUST include:
+
+✔ Fully working React + Vite app
+✔ Tailwind setup
+✔ Gemini prediction system
+✔ Quote system
+✔ Weather + forecast
+✔ Beautiful glassmorphism UI
+✔ Dynamic background
+✔ State management in App.jsx
+✔ Professional folder structure
+✔ Clean code
